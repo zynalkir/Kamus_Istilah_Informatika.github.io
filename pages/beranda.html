@@ -8,7 +8,67 @@
 	<title>Biodata</title>
 </head>
  <body> 
+     <nav class="navbar">
+  <div class="brand">Kelompok 3</div>
+  
+  <!-- Tombol garis tiga -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+    &#9776;
+  </button>
 
+  <!-- Daftar menu -->
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Beranda</a></li>
+    <li><a href="#kamus">Kamus</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+  </ul>
+</nav>
+<style>.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #1f2428;
+  color: #fff;
+  position: relative;
+}
+
+.menu-toggle {
+  font-size: 22px;
+  background: none;
+  color: #fff;
+  border: 1px solid #666;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: none; /* Sembunyi secara default di HP */
+  list-style: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  background: #2b3137;
+  flex-direction: column;
+  padding: 10px 16px;
+  margin: 0;
+}
+
+.nav-links.active {
+  display: flex; /* Muncul saat tombol diklik */
+}
+
+.nav-links li {
+  margin: 8px 0;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+}
+</style>
        <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
         <div class="container-fluid">
             <a class="navbar-brand" href="javascript:void(0)">Kelompok 3</a>
