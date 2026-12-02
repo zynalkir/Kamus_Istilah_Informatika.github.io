@@ -216,5 +216,13 @@ body {
        </footer>
 
        <script src="../js/bootstrap.bundle.min.js"></script>
+    <script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+</script>
 </body>
 </html>
