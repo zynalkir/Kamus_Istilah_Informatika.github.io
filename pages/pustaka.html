@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Pustaka - Kelompok 3</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fb;
+    color: #334155;
+}
+
+/* NAVBAR */
+.navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    background: #212529;
+    z-index: 1000;
+    border-bottom: none;
+}
+
+.navbar-brand {
+    color: white;
+    font-size: 20px;
+    margin-right: 25px;
+    white-space: nowrap;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-menu a {
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.navbar-menu a:hover {
+    color: white;
+}
+
+.search-box {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.search-box input {
+    width: 208px;
+    height: 39px;
+    padding: 8px 13px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box button {
+    height: 39px;
+    padding: 0 15px;
+    background: #0d6efd;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #0b5ed7;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        height: auto;
+        min-height: 55px;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .navbar-menu {
+        gap: 12px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+/* HEADER */
+.header {
+    margin: 12px;
+    padding: 45px 20px;
+    background: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.header h1 {
+    color: #ff9800;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* INTRO */
+.intro {
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.intro h2 {
+    color: #173b75;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #64748b;
+    line-height: 1.9;
+}
+
+/* KONTEN */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 20px 70px;
+}
+
+.judul {
+    color: #173b75;
+    text-align: center;
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.subjudul {
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+/* KATEGORI */
+.kategori {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.kategori button {
+    padding: 10px 20px;
+    border: 1px solid #dbe5f0;
+    background: white;
+    color: #475569;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.kategori button.active,
+.kategori button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* DAFTAR BUKU */
+.daftar {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #93c5fd;
+    box-shadow: 0 12px 25px rgba(37,99,235,.10);
+}
+
+.nomor {
+    color: #2563eb;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #173b75;
+    font-size: 18px;
+    margin-bottom: 13px;
+    line-height: 1.5;
+}
+
+.card p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.9;
+}
+
+.badge {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin: 15px 0;
+}
+
+.card a {
+    display: block;
+    text-align: center;
+    padding: 11px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-top: 10px;
+    transition: .3s;
+}
+
+.card a:hover {
+    background: #1d4ed8;
+}
+
+.card.hidden {
+    display: none;
+}
+
+/* CATATAN */
+.catatan {
+    background: #eff6ff;
+    border-left: 5px solid #2563eb;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 40px;
+    line-height: 1.8;
+    color: #475569;
+}
+
+/* FOOTER */
+footer {
+    background: #173b75;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    margin-bottom: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .judul {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navbar-brand">Kelompok 3</div>
+
+    <div class="navbar-menu">
+        <a href="../pages/beranda.html">Beranda</a>
+        <a href="../pages/about.html">Kamus</a>
+        <a href="../pages/kontak.html">Daftar pustaka</a>
+    </div>
+
+    <form class="search-box" onsubmit="cariMateri(event)">
+        <input type="search" id="searchInput"
+               placeholder="Search">
+        <button type="submit">Search</button>
+    </form>
+</nav>
+
+<!-- HEADER -->
+<header class="header" id="beranda">
+    <h1>Daftar Pustaka</h1>
+
+    <p>
+        Referensi Materi Jaringan & Keamanan<br>
+        Protokol, IP Address, Enkripsi, dan Cyber Security
+    </p>
+</header>
+
+<!-- INTRO -->
+<section class="intro" id="tentang">
+    <h2>Sumber Referensi Indonesia</h2>
+
+    <p>
+        Daftar pustaka ini berisi beberapa referensi
+        dari buku dan sumber pendidikan Indonesia
+        yang berkaitan dengan jaringan komputer,
+        keamanan informasi, enkripsi, dan kriptografi.
+        Referensi digunakan sebagai bahan pendukung
+        dalam pembelajaran informatika.
+    </p>
+</section>
+
+<!-- DAFTAR PUSTAKA -->
+<section class="container" id="daftar">
+
+    <h2 class="judul">Referensi Pembelajaran</h2>
+
+    <p class="subjudul">
+        Kumpulan buku dan sumber ilmiah terkait
+        Jaringan & Keamanan
+    </p>
+
+    <div class="kategori">
+        <button class="active"
+        onclick="filterData('semua',this)">
+            Semua
+        </button>
+
+        <button onclick="filterData('buku',this)">
+            Buku
+        </button>
+
+        <button onclick="filterData('jurnal',this)">
+            Sumber Ilmiah
+        </button>
+    </div>
+
+    <div class="daftar">
+
+        <!-- REFERENSI 1 -->
+        <div class="card" data-kategori="buku">
+
+            <div class="nomor">REFERENSI 01</div>
+
+            <h3>Keamanan Jaringan</h3>
+
+            <p>
+                <b>Penulis:</b> Z. Arifin<br>
+                <b>Tahun:</b> 2021<br>
+                <b>Penerbit:</b> Universitas Terbuka<br>
+                <b>Kota:</b> Tangerang Selatan
+            </p>
+
+            <span class="badge">Buku Indonesia</span>
+
+            <a href="https://pustaka.ut.ac.id/"
+               target="_blank">
+               Kunjungi Penerbit →
+            </a>
+        </div>
+
+        <!-- REFERENSI 2 -->
+        <div class="card" data-kategori="buku">
+
+            <div class="nomor">REFERENSI 02</div>
+
+            <h3>Kriptografi untuk Keamanan Jaringan dan Implementasinya dalam Bahasa Java</h3>
+
+            <p>
+                <b>Penulis:</b> R. Sadikin<br>
+                <b>Tahun:</b> 2012<br>
+                <b>Penerbit:</b> Andi<br>
+                <b>Kota:</b> Yogyakarta
+            </p>
+
+            <span class="badge">Buku Indonesia</span>
+
+            <a href="https://www.andipublisher.com/"
+               target="_blank">
+               Kunjungi Penerbit →
+            </a>
+        </div>
+
+        <!-- REFERENSI 3 -->
+        <div class="card" data-kategori="buku">
+
+            <div class="nomor">REFERENSI 03</div>
+
+            <h3>Penanganan Keamanan Jaringan Komputer</h3>
+
+            <p>
+                <b>Penulis:</b> B. K. Simpony, K. S. P. Denilla,
+                M. Ikhsan, dan R. R. A. Ridwan<br>
+                <b>Tahun:</b> 2021<br>
+                <b>Penerbit:</b> Teknosain<br>
+                <b>Kota:</b> Yogyakarta
+            </p>
+
+            <span class="badge">Buku Indonesia</span>
+
+            <a href="https://www.google.com/search?q=Penanganan+Keamanan+Jaringan+Komputer+Teknosain"
+               target="_blank">
+               Cari Referensi →
+            </a>
+        </div>
+
+        <!-- REFERENSI 4 -->
+        <div class="card" data-kategori="buku">
+
+            <div class="nomor">REFERENSI 04</div>
+
+            <h3>Keamanan Informasi dan Jaringan</h3>
+
+            <p>
+                <b>Penulis:</b> M. Susanto, M. A. S. Arifin,
+                dan D. Setiawan<br>
+                <b>Tahun:</b> 2024<br>
+                <b>Penerbit:</b> Literasi Nusantara Abadi<br>
+                <b>Kota:</b> Malang
+            </p>
+
+            <span class="badge">Buku Indonesia</span>
+
+            <a href="https://www.google.com/search?q=Keamanan+Informasi+dan+Jaringan+Literasi+Nusantara"
+               target="_blank">
+               Cari Referensi →
+            </a>
+        </div>
+
+        <!-- REFERENSI 5 -->
+        <div class="card" data-kategori="buku">
+
+            <div class="nomor">REFERENSI 05</div>
+
+            <h3>Keamanan dan Kehandalan Jaringan</h3>
+
+            <p>
+                <b>Penulis:</b> S. Hartanto<br>
+                <b>Tahun:</b> 2022<br>
+                <b>Penerbit:</b> CV. Mitra Ilmu<br>
+                <b>Kota:</b> Makassar
+            </p>
+
+            <span class="badge">Buku Indonesia</span>
+
+            <a href="https://www.google.com/search?q=Keamanan+dan+Kehandalan+Jaringan+Hartanto"
+               target="_blank">
+               Cari Referensi →
+            </a>
+        </div>
+
+        <!-- SUMBER ILMIAH -->
+        <div class="card" data-kategori="jurnal">
+
+            <div class="nomor">REFERENSI 06</div>
+
+            <h3>Keamanan Informasi dan Teknologi</h3>
+
+            <p>
+                <b>Sumber:</b> Repositori perguruan tinggi Indonesia<br>
+                <b>Jenis:</b> Karya ilmiah dan publikasi akademik<br>
+                <b>Topik:</b> Keamanan informasi dan jaringan
+            </p>
+
+            <span class="badge">Sumber Ilmiah</span>
+
+            <a href="https://garuda.kemdikbud.go.id/"
+               target="_blank">
+               Kunjungi GARUDA →
+            </a>
+        </div>
+
+    </div>
+
+    <!-- CATATAN -->
+    <div class="catatan">
+        <b>Catatan:</b><br>
+        Daftar referensi buku di atas perlu dicocokkan
+        kembali dengan katalog penerbit atau perpustakaan
+        sebelum digunakan sebagai sitasi resmi. Tombol
+        pencarian pada beberapa referensi mengarah ke
+        pencarian judul, bukan halaman buku langsung.
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>KELOMPOK 3</h2>
+
+    <p>Media Pembelajaran Informatika</p>
+
+    <p style="margin-top:12px">
+        Jaringan & Keamanan
+    </p>
+
+    <p style="margin-top:18px;font-size:13px">
+        © 2026 Kelompok 3
+    </p>
+</footer>
+
+<script>
+function filterData(kategori,tombol) {
+
+    const cards = document.querySelectorAll(".card");
+    const buttons = document.querySelectorAll(".kategori button");
+
+    buttons.forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    tombol.classList.add("active");
+
+    cards.forEach(card => {
+
+        if(kategori === "semua" ||
+           card.dataset.kategori === kategori) {
+
+            card.classList.remove("hidden");
+
+        } else {
+
+            card.classList.add("hidden");
+
+        }
+    });
+}
+</script>
+
+</body>
+</html>

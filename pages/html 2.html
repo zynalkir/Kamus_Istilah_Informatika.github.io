@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaringan & Keamanan</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fb;
+    color: #334155;
+}
+
+/* NAVBAR */
+.navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    background: #212529;
+    z-index: 1000;
+    border-bottom: none;
+}
+
+.navbar-brand {
+    color: white;
+    font-size: 20px;
+    margin-right: 25px;
+    white-space: nowrap;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-menu a {
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.navbar-menu a:hover {
+    color: white;
+}
+
+.search-box {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.search-box input {
+    width: 208px;
+    height: 39px;
+    padding: 8px 13px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box button {
+    height: 39px;
+    padding: 0 15px;
+    background: #0d6efd;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #0b5ed7;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        height: auto;
+        min-height: 55px;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .navbar-menu {
+        gap: 12px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+/* HEADER */
+.header {
+    margin: 12px;
+    height: 170px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.10);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.header h1 {
+    color: #ff9800;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #555;
+    font-size: 15px;
+}
+
+/* INTRO */
+.intro {
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.intro h2 {
+    color: #173b75;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    line-height: 1.9;
+    color: #64748b;
+}
+
+/* MATERI */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 20px 70px;
+}
+
+.judul {
+    text-align: center;
+    color: #173b75;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(37,99,235,.12);
+    border-color: #93c5fd;
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #1d4ed8;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 75px;
+}
+
+.card button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    margin-top: 18px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.card button:hover {
+    background: #1d4ed8;
+}
+
+/* DETAIL MATERI */
+.detail-section {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    scroll-margin-top: 85px;
+}
+
+.detail-section h2 {
+    color: #1d4ed8;
+    margin-bottom: 17px;
+}
+
+.detail-section p {
+    line-height: 1.9;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.detail-section ul {
+    padding-left: 25px;
+    line-height: 2;
+    color: #475569;
+}
+
+.label {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+/* CONTOH */
+.contoh {
+    background: #eff6ff;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+    color: #1e40af;
+    line-height: 1.8;
+}
+
+/* KUIS */
+.quiz {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+
+.quiz h3 {
+    color: #1d4ed8;
+    margin-bottom: 20px;
+}
+
+.quiz button {
+    width: 100%;
+    display: block;
+    padding: 13px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    margin: 10px 0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.quiz button:hover {
+    background: #dbeafe;
+}
+
+#hasil {
+    margin-top: 18px;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.next {
+    background: #2563eb !important;
+    color: white !important;
+    text-align: center !important;
+}
+
+/* FOOTER */
+footer {
+    background: #173b75;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 40px;
+}
+
+footer h2 {
+    margin-bottom: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px) {
+    .navbar {
+        height: auto;
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .header p {
+        font-size: 12px;
+    }
+
+    .detail-section {
+        padding: 22px;
+    }
+
+    .judul {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navbar-brand">Kelompok 3</div>
+
+    <div class="navbar-menu">
+        <a href="../pages/beranda.html">Beranda</a>
+        <a href="../pages/about.html">Kamus</a>
+        <a href="../pages/kontak.html">Daftar pustaka</a>
+    </div>
+
+    <form class="search-box" onsubmit="cariMateri(event)">
+        <input type="search" id="searchInput"
+               placeholder="Search">
+        <button type="submit">Search</button>
+    </form>
+</nav>
+
+<!-- HEADER -->
+<header class="header" id="beranda">
+    <h1>Jaringan & Keamanan</h1>
+
+    <p>
+        Protokol, IP, Enkripsi, Dan Dasar Keamanan Cyber
+    </p>
+</header>
+
+<!-- INTRO -->
+<section class="intro">
+    <h2>Mengenal Jaringan & Keamanan</h2>
+
+    <p>
+        Jaringan dan keamanan merupakan bagian penting
+        dalam dunia informatika. Jaringan memungkinkan
+        berbagai perangkat saling terhubung dan bertukar
+        informasi, sedangkan keamanan cyber bertujuan
+        melindungi data dan sistem dari berbagai ancaman
+        digital.
+    </p>
+</section>
+
+<!-- KARTU MATERI -->
+<section class="container" id="materi">
+
+    <h2 class="judul">Materi Pembelajaran</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h3>Protokol Jaringan</h3>
+            <p>
+                Mengenal aturan komunikasi yang digunakan
+                perangkat untuk bertukar data melalui jaringan.
+            </p>
+            <button onclick="bukaMateri('protokol')">
+                Pelajari →
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>IP Address</h3>
+            <p>
+                Memahami alamat perangkat yang digunakan
+                dalam komunikasi jaringan komputer.
+            </p>
+            <button onclick="bukaMateri('ip')">
+                Pelajari →
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🔐</div>
+            <h3>Enkripsi</h3>
+            <p>
+                Mempelajari proses perlindungan data
+                melalui pengubahan informasi menjadi kode.
+            </p>
+            <button onclick="bukaMateri('enkripsi')">
+                Pelajari →
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🛡️</div>
+            <h3>Cyber Security</h3>
+            <p>
+                Mengenal cara melindungi komputer,
+                jaringan, dan informasi dari ancaman digital.
+            </p>
+            <button onclick="bukaMateri('cyber')">
+                Pelajari →
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- DETAIL MATERI -->
+<section class="container">
+
+    <h2 class="judul">Penjelasan Materi</h2>
+
+    <!-- PROTOKOL -->
+    <div class="detail-section" id="protokol">
+        <span class="label">MATERI 01</span>
+
+        <h2>1. Protokol Jaringan</h2>
+
+        <p>
+            Protokol jaringan adalah aturan atau standar
+            yang digunakan agar perangkat komputer dapat
+            saling berkomunikasi dan bertukar data melalui
+            jaringan.
+        </p>
+
+        <p><b>Contoh protokol jaringan:</b></p>
+
+        <ul>
+            <li><b>HTTP:</b> Protokol untuk mengakses halaman web.</li>
+            <li><b>HTTPS:</b> Protokol web dengan perlindungan enkripsi TLS.</li>
+            <li><b>FTP:</b> Protokol untuk transfer file.</li>
+            <li><b>TCP:</b> Mengatur pengiriman data secara andal.</li>
+            <li><b>IP:</b> Mengatur pengalamatan dan pengiriman paket data.</li>
+        </ul>
+
+        <div class="contoh">
+            <b>Contoh penggunaan:</b><br>
+            Ketika membuka sebuah website, browser
+            menggunakan protokol HTTP atau HTTPS untuk
+            berkomunikasi dengan server.
+        </div>
+    </div>
+
+    <!-- IP ADDRESS -->
+    <div class="detail-section" id="ip">
+        <span class="label">MATERI 02</span>
+
+        <h2>2. IP Address (Internet Protocol Address)</h2>
+
+        <p>
+            IP Address adalah alamat numerik yang digunakan
+            untuk mengidentifikasi perangkat dalam jaringan
+            sehingga perangkat dapat saling berkomunikasi.
+        </p>
+
+        <p><b>Jenis IP Address:</b></p>
+
+        <ul>
+            <li><b>IPv4:</b> Menggunakan alamat 32-bit.</li>
+            <li><b>IPv6:</b> Menggunakan alamat 128-bit.</li>
+        </ul>
+
+        <div class="contoh">
+            <b>Contoh IPv4:</b><br>
+            192.168.1.1<br><br>
+
+            <b>Contoh IPv6:</b><br>
+            2001:db8::1
+        </div>
+
+        <p style="margin-top:15px">
+            <b>Fungsi IP Address:</b>
+        </p>
+
+        <ul>
+            <li>Mengidentifikasi perangkat dalam jaringan.</li>
+            <li>Menentukan alamat tujuan pengiriman data.</li>
+            <li>Membantu komunikasi antarperangkat.</li>
+        </ul>
+    </div>
+
+    <!-- ENKRIPSI -->
+    <div class="detail-section" id="enkripsi">
+        <span class="label">MATERI 03</span>
+
+        <h2>3. Enkripsi</h2>
+
+        <p>
+            Enkripsi adalah proses mengubah data asli
+            menjadi bentuk kode yang tidak mudah dibaca
+            oleh orang lain tanpa kunci yang sesuai.
+        </p>
+
+        <p><b>Tujuan Enkripsi:</b></p>
+
+        <ul>
+            <li>Menjaga kerahasiaan informasi.</li>
+            <li>Melindungi data pribadi.</li>
+            <li>Mencegah akses tidak sah.</li>
+            <li>Menjaga keamanan komunikasi digital.</li>
+        </ul>
+
+        <div class="contoh">
+            <b>Contoh penggunaan enkripsi:</b><br>
+            Transaksi perbankan online, aplikasi pesan,
+            pengiriman data melalui HTTPS, dan penyimpanan
+            informasi penting.
+        </div>
+    </div>
+
+    <!-- CYBER SECURITY -->
+    <div class="detail-section" id="cyber">
+        <span class="label">MATERI 04</span>
+
+        <h2>4. Dasar Keamanan Cyber (Cyber Security)</h2>
+
+        <p>
+            Cyber Security adalah upaya melindungi komputer,
+            jaringan, aplikasi, dan data dari serangan,
+            pencurian, kerusakan, serta akses yang tidak
+            diizinkan.
+        </p>
+
+        <p><b>Ancaman keamanan cyber:</b></p>
+
+        <ul>
+            <li><b>Virus:</b> Program berbahaya yang dapat mengganggu sistem.</li>
+            <li><b>Malware:</b> Perangkat lunak yang dibuat untuk tindakan berbahaya.</li>
+            <li><b>Phishing:</b> Penipuan untuk mendapatkan informasi pribadi.</li>
+            <li><b>Hacking:</b> Aktivitas mengakses atau menguji sistem komputer.</li>
+            <li><b>Ransomware:</b> Malware yang mengunci atau mengenkripsi data untuk meminta tebusan.</li>
+        </ul>
+
+        <p style="margin-top:15px">
+            <b>Cara menjaga keamanan cyber:</b>
+        </p>
+
+        <ul>
+            <li>Gunakan kata sandi yang kuat dan berbeda.</li>
+            <li>Aktifkan autentikasi dua faktor (2FA).</li>
+            <li>Hindari tautan yang mencurigakan.</li>
+            <li>Perbarui sistem operasi dan aplikasi.</li>
+            <li>Jangan membagikan informasi pribadi sembarangan.</li>
+            <li>Gunakan antivirus dan fitur keamanan perangkat.</li>
+        </ul>
+    </div>
+
+</section>
+
+<!-- KUIS -->
+<section class="container" id="quiz">
+
+    <h2 class="judul">Kuis Pengetahuan</h2>
+
+    <div class="quiz">
+
+        <h3 id="pertanyaan"></h3>
+
+        <div id="pilihan"></div>
+
+        <p id="hasil"></p>
+
+        <p id="nomor"
+        style="margin-top:15px;color:#94a3b8">
+        </p>
+
+        <button class="next" onclick="berikutnya()">
+            Pertanyaan Berikutnya →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="kontak">
+    <h2>KELOMPOK 3</h2>
+
+    <p>Media Pembelajaran Informatika</p>
+
+    <p style="margin-top:12px">
+        Belajar Teknologi, Mengenal Masa Depan.
+    </p>
+
+    <p style="margin-top:18px;font-size:13px">
+        © 2026 Kelompok 3
+    </p>
+</footer>
+
+<script>
+
+// NAVIGASI MATERI
+function bukaMateri(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// DATA KUIS
+const soal = [
+{
+    t: "Apa yang dimaksud dengan protokol jaringan?",
+    p: [
+        "Aturan komunikasi antarperangkat",
+        "Perangkat keras komputer",
+        "Aplikasi pengolah gambar",
+        "Media penyimpanan data"
+    ],
+    j: 0
+},
+{
+    t: "Apa fungsi IP Address?",
+    p: [
+        "Mempercepat monitor",
+        "Mengidentifikasi perangkat dalam jaringan",
+        "Menghapus virus",
+        "Mencetak dokumen"
+    ],
+    j: 1
+},
+{
+    t: "Apa tujuan utama enkripsi?",
+    p: [
+        "Menghapus data",
+        "Mempercepat internet",
+        "Menjaga kerahasiaan informasi",
+        "Memperbesar kapasitas RAM"
+    ],
+    j: 2
+},
+{
+    t: "Apa yang dimaksud dengan phishing?",
+    p: [
+        "Teknik memperbaiki komputer",
+        "Penipuan untuk mendapatkan informasi pribadi",
+        "Proses mengirim file",
+        "Teknologi penyimpanan"
+    ],
+    j: 1
+},
+{
+    t: "Apa kepanjangan dari HTTPS?",
+    p: [
+        "HyperText Transfer Protocol Secure",
+        "High Transfer Technology System",
+        "Hyper Tool Transfer Server",
+        "Home Text Transfer System"
+    ],
+    j: 0
+}
+];
+
+let index = 0;
+let skor = 0;
+let dijawab = false;
+
+function tampilkanSoal() {
+
+    dijawab = false;
+
+    document.getElementById("hasil").innerText = "";
+
+    document.getElementById("pertanyaan").innerText =
+        soal[index].t;
+
+    document.getElementById("nomor").innerText =
+        "Soal " + (index+1) + " dari " + soal.length;
+
+    let html = "";
+
+    soal[index].p.forEach((pilihan,i) => {
+        html += `
+            <button onclick="jawab(${i})">
+                ${pilihan}
+            </button>
+        `;
+    });
+
+    document.getElementById("pilihan").innerHTML = html;
+}
+
+function jawab(pilihan) {
+
+    if(dijawab) return;
+
+    dijawab = true;
+
+    if(pilihan === soal[index].j) {
+
+        skor++;
+
+        document.getElementById("hasil").innerText =
+            "✓ Jawaban Benar!";
+
+    } else {
+
+        document.getElementById("hasil").innerText =
+            "✗ Kurang tepat. Jawaban: " +
+            soal[index].p[soal[index].j];
+
+    }
+}
+
+function berikutnya() {
+
+    if(!dijawab) {
+        document.getElementById("hasil").innerText =
+            "Pilih jawaban terlebih dahulu!";
+        return;
+    }
+
+    index++;
+
+    if(index < soal.length) {
+
+        tampilkanSoal();
+
+    } else {
+
+        document.getElementById("pertanyaan").innerText =
+            "KUIS SELESAI! 🎉";
+
+        document.getElementById("pilihan").innerHTML = "";
+
+        document.getElementById("hasil").innerText =
+            "Nilai kamu: " + skor + " dari " + soal.length;
+
+        document.getElementById("nomor").innerText =
+            "Terima kasih telah belajar!";
+
+        document.querySelector(".next").innerText =
+            "Ulangi Kuis";
+
+        document.querySelector(".next").onclick =
+            ulangi;
+    }
+}
+
+function ulangi() {
+
+    index = 0;
+    skor = 0;
+
+    document.querySelector(".next").innerText =
+        "Pertanyaan Berikutnya →";
+
+    document.querySelector(".next").onclick =
+        berikutnya;
+
+    tampilkanSoal();
+}
+
+tampilkanSoal();
+
+</script>
+
+</body>
+</html>

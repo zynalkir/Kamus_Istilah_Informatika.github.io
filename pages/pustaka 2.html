@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Pustaka - Basis Data dan Web</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fb;
+    color: #334155;
+}
+
+/* NAVBAR */
+.navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    background: #212529;
+    z-index: 1000;
+    border-bottom: none;
+}
+
+.navbar-brand {
+    color: white;
+    font-size: 20px;
+    margin-right: 25px;
+    white-space: nowrap;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-menu a {
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.navbar-menu a:hover {
+    color: white;
+}
+
+.search-box {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.search-box input {
+    width: 208px;
+    height: 39px;
+    padding: 8px 13px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box button {
+    height: 39px;
+    padding: 0 15px;
+    background: #0d6efd;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #0b5ed7;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        height: auto;
+        min-height: 55px;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .navbar-menu {
+        gap: 12px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+/* HEADER */
+header {
+    background: white;
+    text-align: center;
+    padding: 30px 15px 25px;
+    border-top: 4px solid #26313e;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+header h1 {
+    color: #f28c00;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 12px;
+    color: #71839d;
+    line-height: 1.8;
+}
+
+/* INTRO */
+.intro {
+    text-align: center;
+    padding: 35px 15px 25px;
+}
+
+.intro h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #174a91;
+}
+
+.intro p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #71839d;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 15px 25px 40px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    font-size: 21px;
+    color: #174a91;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    font-size: 11px;
+    color: #71839d;
+}
+
+/* NAVIGASI */
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    text-decoration: none;
+    font-size: 11px;
+    padding: 9px 16px;
+    border: 1px solid #d5dfed;
+    border-radius: 5px;
+    color: #174a91;
+    background: white;
+    transition: .3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #2863ed;
+    color: white;
+    border-color: #2863ed;
+}
+
+/* GRID */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 22px 20px;
+    border: 1px solid #d8e1ef;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 255px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(28,83,160,0.12);
+}
+
+.label {
+    color: #2863ed;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: #174a91;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 11px;
+    line-height: 1.9;
+    color: #71839d;
+}
+
+.source {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 10px;
+    color: #2863ed;
+    background: #edf3ff;
+    padding: 6px 10px;
+    border-radius: 20px;
+    width: fit-content;
+}
+
+/* BUTTON */
+.card a.button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #2863ed;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    margin-top: auto;
+    transition: .3s;
+}
+
+.card a.button:hover {
+    background: #174aaf;
+}
+
+/* CATATAN */
+.note {
+    margin-top: 30px;
+    padding: 17px;
+    background: #edf4ff;
+    border-left: 3px solid #2863ed;
+    border-radius: 5px;
+    font-size: 11px;
+    color: #45658f;
+    line-height: 1.9;
+}
+
+.note strong {
+    color: #174a91;
+}
+
+.note a {
+    color: #2863ed;
+    text-decoration: none;
+}
+
+.note a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+footer {
+    background: #1b4078;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 11px;
+    line-height: 2;
+}
+
+footer small {
+    display: block;
+    margin-top: 12px;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:480px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navbar-brand">Kelompok 3</div>
+
+    <div class="navbar-menu">
+        <a href="../pages/beranda.html">Beranda</a>
+        <a href="../pages/about.html">Kamus</a>
+        <a href="../pages/kontak.html">Daftar pustaka</a>
+    </div>
+
+    <form class="search-box" onsubmit="cariMateri(event)">
+        <input type="search" id="searchInput"
+               placeholder="Search">
+        <button type="submit">Search</button>
+    </form>
+</nav>
+
+<!-- HEADER -->
+<header>
+    <h1>Daftar Pustaka</h1>
+
+    <p>
+        Referensi Materi Basis Data dan Web<br>
+        Sistem Operasi, Prosesor, Memori, dan Eksekusi Program
+    </p>
+</header>
+
+<!-- INTRO -->
+<section class="intro">
+
+    <h2>Sumber Referensi Indonesia</h2>
+
+    <p>
+        Daftar pustaka ini berisi kumpulan referensi buku
+        dan sumber pendidikan Indonesia yang membahas
+        konsep sistem operasi, prosesor, memori komputer,
+        eksekusi program, basis data, dan sistem komputer
+        sebagai bahan pendukung pembelajaran informatika.
+    </p>
+
+</section>
+
+<!-- DAFTAR REFERENSI -->
+<main class="container">
+
+    <div class="section-title">
+        <h2>Referensi Pembelajaran</h2>
+
+        <p>
+            Kumpulan buku dan sumber ilmiah
+            terkait Basis Data dan Sistem Komputer
+        </p>
+    </div>
+
+    <!-- MENU -->
+    <div class="menu">
+        <a href="#referensi" class="active">Buku</a>
+        <a href="#online">Web</a>
+        <a href="#catatan">Sumber Resmi</a>
+    </div>
+
+    <div class="cards" id="referensi">
+
+        <!-- BUKU 1 -->
+        <div class="card">
+
+            <span class="label">REFERENSI 01</span>
+
+            <h3>Sistem Operasi</h3>
+
+            <p>
+                Penulis: Abas Ali Pangera dan Dony Ariyus<br>
+                Tahun: 2010<br>
+                Penerbit: Andi Offset<br>
+                Kota: Yogyakarta<br>
+                ISBN: 978-979-29-1560-0
+            </p>
+
+            <span class="source">Buku Indonesia</span>
+
+            <a class="button"
+               href="https://elibrary.bsi.ac.id/readbook/201027/sistem-operasi"
+               target="_blank">
+                Lihat Referensi →
+            </a>
+
+        </div>
+
+        <!-- BUKU 2 -->
+        <div class="card">
+
+            <span class="label">REFERENSI 02</span>
+
+            <h3>Buku Ajar Sistem Operasi</h3>
+
+            <p>
+                Penulis: Ronal Watrianthos dan Iwan Purnama<br>
+                Tahun: 2018<br>
+                Penerbit: Uwais Inspirasi Indonesia<br>
+                ISBN: 978-602-5891-24-3
+            </p>
+
+            <span class="source">Buku Indonesia</span>
+
+            <a class="button"
+               href="https://books.google.co.id/books?id=2j9tDwAAQBAJ"
+               target="_blank">
+                Lihat Referensi →
+            </a>
+
+        </div>
+
+        <!-- BUKU 3 -->
+        <div class="card">
+
+            <span class="label">REFERENSI 03</span>
+
+            <h3>Sistem Komputer dan Informasi</h3>
+
+            <p>
+                Penulis: Iwan Ady Prabowo, Suwito Pomalingo,
+                Wirawan Istiono, dan penulis lainnya<br>
+                Tahun: 2023<br>
+                Penerbit: CV. Gita Lentera
+            </p>
+
+            <span class="source">Buku Indonesia</span>
+
+            <a class="button"
+               href="https://books.google.co.id/books?id=ItLcEAAAQBAJ"
+               target="_blank">
+                Lihat Referensi →
+            </a>
+
+        </div>
+
+        <!-- BUKU 4 -->
+        <div class="card">
+
+            <span class="label">REFERENSI 04</span>
+
+            <h3>Organisasi dan Arsitektur Komputer</h3>
+
+            <p>
+                Penulis: Supeno Djanali dan Baskoro Adi P.<br>
+                Tahun: 2012<br>
+                Penerbit: ITS Press<br>
+                Kota: Surabaya
+            </p>
+
+            <span class="source">Buku Indonesia</span>
+
+            <a class="button"
+               href="https://www.google.com/search?q=Supeno+Djanali+Baskoro+Adi+Organisasi+Komputer+ITS+Press"
+               target="_blank">
+                Cari Referensi →
+            </a>
+
+        </div>
+
+        <!-- BUKU 5 -->
+        <div class="card">
+
+            <span class="label">REFERENSI 05</span>
+
+            <h3>Arsitektur Komputer</h3>
+
+            <p>
+                Penulis: A. Munazilin<br>
+                Tahun: 2017<br>
+                Penerbit: Deepublish<br>
+                Kota: Yogyakarta
+            </p>
+
+            <span class="source">Buku Indonesia</span>
+
+            <a class="button"
+               href="https://www.google.com/search?q=Munazilin+Arsitektur+Komputer+Deepublish"
+               target="_blank">
+                Cari Referensi →
+            </a>
+
+        </div>
+
+        <!-- BUKU 6 -->
+        <div class="card">
+
+            <span class="label">REFERENSI 06</span>
+
+            <h3>Basis Data dan Sistem Informasi</h3>
+
+            <p>
+                Materi: Konsep basis data, pengelolaan data,
+                sistem informasi, dan perancangan database.<br>
+                Sumber: Universitas dan penerbit pendidikan Indonesia.
+            </p>
+
+            <span class="source">Referensi Basis Data</span>
+
+            <a class="button"
+               href="https://www.google.com/search?q=buku+basis+data+Indonesia+database"
+               target="_blank">
+                Cari Referensi →
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- SUMBER ONLINE -->
+    <div class="note" id="online">
+
+        <strong>Sumber Referensi Online:</strong>
+
+        <p>
+            1. Perpustakaan Nasional Republik Indonesia:
+            <a href="https://www.perpusnas.go.id/" target="_blank">
+                perpusnas.go.id
+            </a>
+            <br>
+
+            2. Buku Kementerian Pendidikan:
+            <a href="https://buku.kemdikbud.go.id/" target="_blank">
+                buku.kemdikbud.go.id
+            </a>
+            <br>
+
+            3. Google Books:
+            <a href="https://books.google.co.id/" target="_blank">
+                books.google.co.id
+            </a>
+            <br>
+
+            4. Universitas Syiah Kuala:
+            <a href="https://komputer.ft.usk.ac.id/" target="_blank">
+                komputer.ft.usk.ac.id
+            </a>
+        </p>
+
+        <br>
+
+        <strong>Catatan:</strong><br>
+
+        Referensi buku digunakan untuk mendukung
+        pembelajaran tentang sistem operasi, prosesor,
+        memori, dan eksekusi program. Data bibliografi
+        yang belum lengkap perlu diperiksa kembali
+        melalui katalog penerbit atau perpustakaan
+        sebelum digunakan sebagai daftar pustaka resmi.
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>KELOMPOK 3</h3>
+
+    <p>
+        Media Pembelajaran Informatika<br>
+        Basis Data dan Web
+    </p>
+
+    <small>© 2026 Kelompok 3</small>
+
+</footer>
+
+</body>
+</html>

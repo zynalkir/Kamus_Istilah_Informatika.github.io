@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belajar Sistem Komputer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: url("../img/Kelompok 3.png") no-repeat center center/cover;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 20%, #123b70 0%, transparent 35%),
+    radial-gradient(circle at 80% 80%, #43146b 0%, transparent 35%);
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: .2;
+    animation: move 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes move {
+    from {transform: translateY(0);}
+    to {transform: translateY(100px);}
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    background: #212529;
+    z-index: 1000;
+    border-bottom: none;
+}
+
+.navbar-brand {
+    color: white;
+    font-size: 20px;
+    margin-right: 25px;
+    white-space: nowrap;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-menu a {
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.navbar-menu a:hover {
+    color: white;
+}
+
+.search-box {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.search-box input {
+    width: 208px;
+    height: 39px;
+    padding: 8px 13px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box button {
+    height: 39px;
+    padding: 0 15px;
+    background: #0d6efd;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #0b5ed7;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        height: auto;
+        min-height: 55px;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .navbar-menu {
+        gap: 12px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px 50px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    color: #00eaff;
+    text-shadow: 0 0 25px #00eaff;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 700px;
+    line-height: 1.8;
+    color: #c6d5ef;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 30px;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#007cf0,#00eaff);
+    color: #001326;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #00eaff;
+}
+
+/* SECTION */
+section {
+    padding: 100px 8%;
+}
+
+.judul {
+    text-align: center;
+    font-size: 35px;
+    color: #00eaff;
+    margin-bottom: 45px;
+}
+
+/* CARD */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(15,35,65,.75);
+    border: 1px solid #176b94;
+    border-radius: 18px;
+    padding: 28px;
+    transition: .4s;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: #00eaff;
+    box-shadow: 0 0 25px rgba(0,234,255,.25);
+}
+
+.icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #00eaff;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.card p {
+    line-height: 1.8;
+    color: #c6d5ef;
+}
+
+/* MATERI */
+.materi {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.materi-box {
+    background: rgba(15,35,65,.8);
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 5px solid #00eaff;
+    margin-bottom: 25px;
+}
+
+.materi-box h3 {
+    color: #00eaff;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.materi-box p,
+.materi-box li {
+    color: #d3e0f5;
+    line-height: 1.9;
+}
+
+.materi-box ul {
+    padding-left: 25px;
+}
+
+/* ALUR */
+.alur {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.alur-item {
+    padding: 25px;
+    background: #102b50;
+    border: 1px solid #00eaff;
+    border-radius: 15px;
+    text-align: center;
+    min-width: 130px;
+    box-shadow: 0 0 15px rgba(0,234,255,.15);
+}
+
+.alur-item h3 {
+    color: #00eaff;
+    margin-bottom: 10px;
+}
+
+.panah {
+    color: #00eaff;
+    font-size: 28px;
+}
+
+/* KUIS */
+.quiz {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    background: #10213d;
+    border: 1px solid #00eaff;
+}
+
+.quiz h3 {
+    margin-bottom: 20px;
+    color: #00eaff;
+}
+
+.quiz button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: 1px solid #28739c;
+    background: #17375d;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 15px;
+}
+
+.quiz button:hover {
+    background: #007cf0;
+}
+
+#hasil {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #00eaff;
+}
+
+/* FOOTER */
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #020611;
+    color: #9db4d4;
+    border-top: 1px solid #24446c;
+}
+
+@media(max-width:700px) {
+    nav {
+        padding: 15px;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 80px 5%;
+    }
+
+    .judul {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navbar-brand">Kelompok 3</div>
+
+    <div class="navbar-menu">
+        <a href="../pages/beranda.html">Beranda</a>
+        <a href="../pages/about.html">Kamus</a>
+        <a href="../page/kontak.html">Kontak</a>
+    </div>
+
+    <form class="search-box" onsubmit="cariMateri(event)">
+        <input type="search" id="searchInput"
+               placeholder="Search">
+        <button type="submit">Search</button>
+    </form>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <h1>SISTEM KOMPUTER</h1>
+    <p>
+        Mengenal konsep Sistem Operasi, Prosesor, Memori,
+        dan Eksekusi Program dalam sebuah sistem komputer.
+        Pelajari bagaimana komputer bekerja melalui
+        teknologi yang saling terhubung.
+    </p>
+
+    <a href="#materi" class="btn">MULAI BELAJAR →</a>
+</div>
+
+<!-- PENGENALAN -->
+<section>
+    <h2 class="judul">Komponen Utama Komputer</h2>
+
+    <div class="container">
+
+        <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>Sistem Operasi</h3>
+            <p>
+                Perangkat lunak yang mengatur seluruh
+                aktivitas komputer dan menjadi penghubung
+                antara pengguna dengan perangkat keras.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧠</div>
+            <h3>Prosesor</h3>
+            <p>
+                Otak komputer yang bertugas mengolah data,
+                menjalankan instruksi, dan melakukan
+                perhitungan.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">💾</div>
+            <h3>Memori</h3>
+            <p>
+                Tempat penyimpanan data dan instruksi
+                yang dibutuhkan komputer saat menjalankan
+                program.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Eksekusi Program</h3>
+            <p>
+                Proses menjalankan instruksi program
+                melalui tahapan Fetch, Decode,
+                Execute, dan Store.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- MATERI -->
+<section id="materi">
+    <h2 class="judul">Materi Pembelajaran</h2>
+
+    <div class="materi">
+
+        <div class="materi-box">
+            <h3>1. Sistem Operasi (Operating System)</h3>
+            <p>
+                Sistem Operasi adalah perangkat lunak utama
+                yang mengatur dan mengendalikan aktivitas
+                komputer. Sistem operasi menjadi penghubung
+                antara pengguna, aplikasi, dan perangkat keras.
+            </p>
+            <br>
+            <p><b>Fungsi Sistem Operasi:</b></p>
+            <ul>
+                <li>Manajemen proses.</li>
+                <li>Manajemen memori.</li>
+                <li>Manajemen file.</li>
+                <li>Manajemen perangkat keras.</li>
+                <li>Keamanan sistem.</li>
+                <li>Antarmuka pengguna.</li>
+            </ul>
+            <br>
+            <p><b>Contoh:</b> Windows, Linux, macOS, Android, dan iOS.</p>
+        </div>
+
+        <div class="materi-box">
+            <h3>2. Prosesor (CPU)</h3>
+            <p>
+                CPU (Central Processing Unit) adalah komponen
+                utama komputer yang bertugas mengolah data
+                dan menjalankan instruksi dari program.
+            </p>
+            <br>
+            <p><b>Bagian-bagian Prosesor:</b></p>
+            <ul>
+                <li>Control Unit (CU): Mengatur jalannya instruksi.</li>
+                <li>Arithmetic Logic Unit (ALU): Melakukan perhitungan dan operasi logika.</li>
+                <li>Register: Menyimpan data sementara yang sedang diproses.</li>
+                <li>Cache: Menyimpan data yang sering digunakan agar akses lebih cepat.</li>
+            </ul>
+        </div>
+
+        <div class="materi-box">
+            <h3>3. Memori Komputer</h3>
+            <p>
+                Memori merupakan komponen komputer yang
+                digunakan untuk menyimpan data dan instruksi
+                yang diperlukan ketika program dijalankan.
+            </p>
+            <br>
+            <p><b>Jenis-jenis Memori:</b></p>
+            <ul>
+                <li>RAM: Memori sementara untuk program yang berjalan.</li>
+                <li>ROM: Menyimpan instruksi penting atau firmware.</li>
+                <li>Cache: Memori cepat untuk membantu kerja prosesor.</li>
+                <li>SSD/HDD: Penyimpanan data jangka panjang.</li>
+            </ul>
+        </div>
+
+        <div class="materi-box">
+            <h3>4. Eksekusi Program</h3>
+            <p>
+                Eksekusi program adalah proses ketika komputer
+                menjalankan instruksi yang terdapat di dalam
+                sebuah program dengan bantuan prosesor dan memori.
+            </p>
+            <br>
+            <p><b>Tahapan Eksekusi:</b></p>
+            <ul>
+                <li>Fetch: Mengambil instruksi dari memori.</li>
+                <li>Decode: Menerjemahkan instruksi.</li>
+                <li>Execute: Menjalankan instruksi.</li>
+                <li>Store: Menyimpan hasil pemrosesan.</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- ALUR -->
+<section id="alur">
+    <h2 class="judul">Alur Eksekusi Program</h2>
+
+    <p style="text-align:center;color:#c6d5ef">
+        Berikut adalah tahapan dasar bagaimana prosesor
+        menjalankan sebuah instruksi.
+    </p>
+
+    <div class="alur">
+        <div class="alur-item">
+            <h3>FETCH</h3>
+            <p>Mengambil instruksi</p>
+        </div>
+
+        <div class="panah">➜</div>
+
+        <div class="alur-item">
+            <h3>DECODE</h3>
+            <p>Menerjemahkan instruksi</p>
+        </div>
+
+        <div class="panah">➜</div>
+
+        <div class="alur-item">
+            <h3>EXECUTE</h3>
+            <p>Menjalankan instruksi</p>
+        </div>
+
+        <div class="panah">➜</div>
+
+        <div class="alur-item">
+            <h3>STORE</h3>
+            <p>Menyimpan hasil</p>
+        </div>
+    </div>
+</section>
+
+<!-- KUIS -->
+<section id="quiz">
+    <h2 class="judul">Uji Pengetahuan Kamu</h2>
+
+    <div class="quiz">
+        <h3 id="pertanyaan"></h3>
+        <div id="pilihan"></div>
+        <p id="hasil"></p>
+        <p id="nomor" style="margin-top:15px;color:#9db4d4"></p>
+        <button onclick="berikutnya()"
+        style="text-align:center;background:#007cf0">
+            Pertanyaan Berikutnya →
+        </button>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3 style="color:#00eaff">💻 COMPUTER SYSTEM</h3>
+    <p>Media Pembelajaran Sistem Komputer</p>
+    <p style="margin-top:10px">
+        © 2026 - Dibuat untuk Pembelajaran Informatika
+    </p>
+</footer>
+
+<script>
+
+const soal = [
+{
+    t: "Apa fungsi utama Sistem Operasi?",
+    p: [
+        "Mengatur seluruh aktivitas komputer",
+        "Mencetak dokumen",
+        "Menghasilkan listrik",
+        "Memperbesar monitor"
+    ],
+    j: 0
+},
+{
+    t: "Apa kepanjangan dari CPU?",
+    p: [
+        "Computer Program Unit",
+        "Central Processing Unit",
+        "Control Program User",
+        "Central Power Unit"
+    ],
+    j: 1
+},
+{
+    t: "Memori apa yang digunakan untuk menyimpan data sementara?",
+    p: [
+        "SSD",
+        "HDD",
+        "RAM",
+        "Flashdisk"
+    ],
+    j: 2
+},
+{
+    t: "Apa arti Fetch dalam siklus instruksi?",
+    p: [
+        "Menyimpan hasil",
+        "Mengambil instruksi",
+        "Menghapus program",
+        "Mematikan komputer"
+    ],
+    j: 1
+},
+{
+    t: "Bagian prosesor yang melakukan operasi matematika dan logika adalah?",
+    p: [
+        "RAM",
+        "ROM",
+        "ALU",
+        "Harddisk"
+    ],
+    j: 2
+}
+];
+
+let index = 0;
+let skor = 0;
+let dijawab = false;
+
+function tampilkanSoal() {
+    dijawab = false;
+
+    document.getElementById("hasil").innerText = "";
+    document.getElementById("pertanyaan").innerText =
+        soal[index].t;
+
+    document.getElementById("nomor").innerText =
+        "Soal " + (index+1) + " dari " + soal.length;
+
+    let html = "";
+
+    soal[index].p.forEach((pilihan, i) => {
+        html += `<button onclick="jawab(${i})">${pilihan}</button>`;
+    });
+
+    document.getElementById("pilihan").innerHTML = html;
+}
+
+function jawab(pilihan) {
+    if(dijawab) return;
+
+    dijawab = true;
+
+    if(pilihan === soal[index].j) {
+        skor++;
+        document.getElementById("hasil").innerText =
+            "✓ Benar! Jawaban kamu tepat.";
+    } else {
+        document.getElementById("hasil").innerText =
+            "✗ Kurang tepat. Jawaban: " +
+            soal[index].p[soal[index].j];
+    }
+}
+
+function berikutnya() {
+    if(!dijawab) {
+        document.getElementById("hasil").innerText =
+            "Pilih jawaban terlebih dahulu!";
+        return;
+    }
+
+    index++;
+
+    if(index < soal.length) {
+        tampilkanSoal();
+    } else {
+        document.getElementById("pertanyaan").innerText =
+            "🎉 KUIS SELESAI!";
+
+        document.getElementById("pilihan").innerHTML = "";
+
+        document.getElementById("hasil").innerText =
+            "Skor kamu: " + skor + " / " + soal.length;
+
+        document.getElementById("nomor").innerText =
+            "Terima kasih telah belajar!";
+
+        document.querySelector(".quiz button").innerText =
+            "Ulangi Kuis";
+
+        document.querySelector(".quiz button").onclick =
+            ulangi;
+    }
+}
+
+function ulangi() {
+    index = 0;
+    skor = 0;
+
+    document.querySelector(".quiz button").innerText =
+        "Pertanyaan Berikutnya →";
+
+    document.querySelector(".quiz button").onclick =
+        berikutnya;
+
+    tampilkanSoal();
+}
+
+tampilkanSoal();
+
+</script>
+
+</body>
+</html>

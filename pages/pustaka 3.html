@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Pustaka Informatika</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f7ff;
+    color: #24334d;
+}
+
+/* NAVBAR */
+.navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    background: #212529;
+    z-index: 1000;
+    border-bottom: none;
+}
+
+.navbar-brand {
+    color: white;
+    font-size: 20px;
+    margin-right: 25px;
+    white-space: nowrap;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-menu a {
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.navbar-menu a:hover {
+    color: white;
+}
+
+.search-box {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.search-box input {
+    width: 208px;
+    height: 39px;
+    padding: 8px 13px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box button {
+    height: 39px;
+    padding: 0 15px;
+    background: #0d6efd;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #0b5ed7;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        height: auto;
+        min-height: 55px;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .navbar-menu {
+        gap: 12px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        flex: 1;
+        width: 100%;
+    }
+}
+
+/* HEADER */
+.hero {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #e5f1ff, #ffffff);
+}
+
+.hero h1 {
+    color: #1559a8;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #62738d;
+    line-height: 1.8;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.section-title {
+    text-align: center;
+    color: #1559a8;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.section-desc {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 35px;
+}
+
+/* CARD */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.book-card {
+    background: white;
+    padding: 27px;
+    border-radius: 15px;
+    border: 1px solid #e0eafa;
+    box-shadow: 0 5px 20px rgba(30, 80, 140, 0.07);
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(30, 80, 140, 0.13);
+}
+
+.number {
+    width: 42px;
+    height: 42px;
+    background: #e5f1ff;
+    color: #1765c1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.book-card h3 {
+    color: #1559a8;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.book-card p {
+    color: #65748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.book-card a {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 17px;
+    background: #176bd0;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.book-card a:hover {
+    background: #104c99;
+}
+
+/* SUMBER ONLINE */
+.source-box {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 45px;
+    border: 1px solid #e0eafa;
+}
+
+.source-box h2 {
+    color: #1559a8;
+    margin-bottom: 18px;
+}
+
+.source-box ul {
+    padding-left: 22px;
+    line-height: 2.2;
+    color: #62738d;
+}
+
+.source-box a {
+    color: #176bd0;
+    text-decoration: none;
+}
+
+.source-box a:hover {
+    text-decoration: underline;
+}
+
+/* CATATAN */
+.note {
+    background: #e8f3ff;
+    border-left: 5px solid #2476d2;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 25px;
+    color: #385675;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    background: #1559a8;
+    color: white;
+    text-align: center;
+    padding: 27px 15px;
+    margin-top: 50px;
+}
+
+footer h3 {
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+footer p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+@media(max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navbar-brand">Kelompok 3</div>
+
+    <div class="navbar-menu">
+        <a href="../pages/beranda.html">Beranda</a>
+        <a href="../pages/about.html">Kamus</a>
+        <a href="../pages/kontak.html">Daftar pustaka</a>
+    </div>
+
+    <form class="search-box" onsubmit="cariMateri(event)">
+        <input type="search" id="searchInput"
+               placeholder="Search">
+        <button type="submit">Search</button>
+    </form>
+</nav>
+
+<!-- HEADER -->
+<header class="hero" id="beranda">
+    <h1>DAFTAR PUSTAKA</h1>
+    <p>
+        Istilah Populer Informatika
+        <br>
+        Mengenal Berbagai Istilah dalam Dunia Teknologi,
+        Komputer, dan Pemrograman.
+    </p>
+</header>
+
+<!-- DAFTAR PUSTAKA -->
+<section class="container" id="daftar">
+
+    <h2 class="section-title">Referensi Buku</h2>
+    <p class="section-desc">
+        Kumpulan referensi berbahasa Indonesia
+        untuk mempelajari dunia informatika.
+    </p>
+
+    <div class="book-grid">
+
+        <div class="book-card">
+            <div class="number">01</div>
+            <h3>Pengantar Teknologi Informasi</h3>
+            <p>
+                Penulis: Abdul Kadir dan Terra Ch. Triwahyuni
+                <br>
+                Penerbit: Andi
+                <br>
+                Tahun: 2013
+                <br>
+                ISBN: 978-979-29-2159-5
+            </p>
+            <a href="https://elibrary.bsi.ac.id/readbook/201522/pengantar-teknologi-informasi-edisi-revisi"
+               target="_blank">Telusuri Referensi</a>
+        </div>
+
+        <div class="book-card">
+            <div class="number">02</div>
+            <h3>Buku Ajar: Konsep Teknologi Informasi</h3>
+            <p>
+                Penulis: Menrisal
+                <br>
+                Editor: Lutfiah, Indra Wijaya, dan T. Popi Radyuli
+                <br>
+                Penerbit: Scopindo Media Pustaka
+                <br>
+                Tahun: 2021
+                <br>
+                ISBN: 978-623-365-039-7
+            </p>
+            <a href="https://bintangpusnas.perpusnas.go.id/konten/BK51255/buku-ajar-konsep-teknologi-informasi"
+               target="_blank">Telusuri Referensi</a>
+        </div>
+
+        <div class="book-card">
+            <div class="number">03</div>
+            <h3>Pengantar Logika Informatika, Algoritma, dan Pemrograman Komputer</h3>
+            <p>
+                Penulis: Heri Sismoro
+                <br>
+                Penerbit: Andi
+                <br>
+                Tahun: 2005
+                <br>
+                ISBN: 978-979-763-004-1
+            </p>
+            <a href="https://balaiyanpus.jogjaprov.go.id/opac/detail-opac?id=233004"
+               target="_blank">Telusuri Referensi</a>
+        </div>
+
+        <div class="book-card">
+            <div class="number">04</div>
+            <h3>Pengantar Teknik Informatika</h3>
+            <p>
+                Penulis: Rahmadi Asri, Ully Muzakir,
+                dan Priska Choirina
+                <br>
+                Penerbit: Azzia Karya Bersama
+                <br>
+                Tahun: 2025
+                <br>
+                ISBN: 978-623-89869-9-6
+            </p>
+            <a href="https://www.azzia.id/books/pengantar-teknik-informatika"
+               target="_blank">Telusuri Referensi</a>
+        </div>
+
+        <div class="book-card">
+            <div class="number">05</div>
+            <h3>Pengantar Teknologi Informasi</h3>
+            <p>
+                Penulis: Menrisal dan rekan-rekan
+                <br>
+                Materi: Dasar komputer, perangkat keras,
+                perangkat lunak, jaringan, internet,
+                dan etika teknologi informasi.
+                <br>
+                Sumber katalog: Perpustakaan Nasional RI.
+            </p>
+            <a href="https://bintangpusnas.perpusnas.go.id/"
+               target="_blank">Kunjungi Perpusnas</a>
+        </div>
+
+    </div>
+
+    <!-- SUMBER ONLINE -->
+    <div class="source-box" id="sumber">
+        <h2>Sumber Referensi Online</h2>
+
+        <ul>
+            <li>
+                <a href="https://www.perpusnas.go.id/"
+                   target="_blank">
+                   Perpustakaan Nasional Republik Indonesia
+                </a>
+            </li>
+
+            <li>
+                <a href="https://bintangpusnas.perpusnas.go.id/"
+                   target="_blank">
+                   Bintangpusnas Edu
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.andi-publisher.com/"
+                   target="_blank">
+                   Andi Publisher
+                </a>
+            </li>
+
+            <li>
+                <a href="https://books.google.co.id/"
+                   target="_blank">
+                   Google Books Indonesia
+                </a>
+            </li>
+
+            <li>
+                <a href="https://balaiyanpus.jogjaprov.go.id/"
+                   target="_blank">
+                   Dinas Perpustakaan dan Arsip Daerah DIY
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- CATATAN -->
+    <div class="note">
+        <strong>Catatan:</strong>
+        Daftar pustaka ini digunakan sebagai referensi
+        untuk materi Istilah Populer Informatika.
+        Silakan periksa kembali identitas buku dan
+        tahun penerbitan melalui katalog perpustakaan
+        sebelum digunakan dalam tugas resmi.
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>KELOMPOK 3</h3>
+    <p>Daftar Pustaka - Istilah Populer Informatika</p>
+    <p>© 2026 Informatika | Semua Hak Dilindungi</p>
+</footer>
+
+</body>
+</html>

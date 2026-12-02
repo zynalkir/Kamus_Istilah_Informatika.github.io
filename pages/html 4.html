@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamus istilah Informatika - Kelompok 3</title>
+
+<style>
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 55px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    background: #212529;
+    z-index: 1000;
+}
+
+.brand {
+    font-size: 20px;
+    margin-right: 25px;
+    white-space: nowrap;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #adb5bd;
+    font-size: 15px;
+}
+
+.nav-menu a:hover {
+    color: white;
+}
+
+.search-box {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.search-box input {
+    width: 205px;
+    padding: 10px 13px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-box button {
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f8fd;
+    color: #1e293b;
+    color: white;
+}
+
+
+/* HERO */
+.hero {
+    padding: 155px 20px 90px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 50%,
+        #dbeafe, transparent 100%),
+        #f1f6fd url("../img/Kelompok 3.png") no-repeat center center/cover;
+}
+
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    color: #173b75;
+    margin-bottom: 22px;
+    letter-spacing: -1.5px;
+}
+
+.hero p {
+    color: #000000;
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* SEARCH UTAMA */
+.search-area {
+    max-width: 650px;
+    margin: 35px auto 0;
+}
+
+.search-area input {
+    width: 100%;
+    padding: 17px 22px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    outline: none;
+    background: #ffffff;
+    color: #1e293b;
+    font-size: 16px;
+    box-shadow: 0 5px 20px rgba(30,64,175,.07);
+}
+
+.search-area input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+/* KONTEN */
+.container {
+    padding: 75px 7%;
+    max-width: 1450px;
+    margin: auto;
+}
+
+.judul {
+    text-align: center;
+    font-size: 34px;
+    color: #173b75;
+    margin-bottom: 15px;
+}
+
+.subjudul {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 35px;
+}
+
+/* FILTER */
+.filter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-bottom: 40px;
+}
+
+.filter button {
+    padding: 11px 20px;
+    border: 1px solid #dbe5f0;
+    border-radius: 8px;
+    color: #475569;
+    background: #ffffff;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter button:hover,
+.filter button.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+    box-shadow: 0 4px 12px rgba(37,99,235,.2);
+}
+
+/* KARTU ISTILAH */
+.grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    transition: .3s;
+    box-shadow: 0 4px 15px rgba(15,45,90,.04);
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #93c5fd;
+    box-shadow: 0 12px 28px rgba(37,99,235,.10);
+}
+
+.card .nomor {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.card h3 {
+    color: #173b75;
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 70px;
+}
+
+.kategori {
+    display: inline-block;
+    margin: 16px 0;
+    padding: 7px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 20px;
+    color: #1d4ed8;
+    background: #eff6ff;
+}
+
+.detail {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    margin-top: 8px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.detail:hover {
+    background: #1d4ed8;
+}
+
+/* TIDAK DITEMUKAN */
+#kosong {
+    display: none;
+    text-align: center;
+    color: #dc2626;
+    padding: 40px;
+    font-size: 17px;
+}
+
+/* MODAL DETAIL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.55);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    padding: 32px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 50px rgba(15,23,42,.2);
+    animation: muncul .3s;
+}
+
+@keyframes muncul {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-content h2 {
+    color: #1d4ed8;
+    margin-bottom: 18px;
+}
+
+.modal-content p {
+    color: #475569;
+    line-height: 1.9;
+}
+
+.tutup {
+    float: right;
+    color: #64748b;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: #173b75;
+    text-align: center;
+    padding: 40px 15px;
+    color: #dbeafe;
+}
+
+footer h2 {
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:650px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .brand {
+        margin-right: 10px;
+    }
+
+    .nav-menu {
+        gap: 12px;
+    }
+
+    .nav-menu a {
+        font-size: 13px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        flex: 1;
+        width: 100%;
+    }
+
+    .container {
+        padding: 55px 5%;
+    }
+
+    .judul {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="brand">Kelompok 3</div>
+
+    <div class="nav-menu">
+        <a href="../pages/beranda.html">Beranda</a>
+        <a href="../pages/about.html">Kamus</a>
+        <a href="../pages/kontak.html">Daftar pustaka</a>
+    </div>
+
+    <form class="search-box" onsubmit="cariNavbar(event)">
+        <input type="search" id="navSearch"
+        placeholder="Search">
+        <button type="submit">Search</button>
+    </form>
+
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="beranda">
+
+    <h1>KAMUS INFORMATIKA</h1>
+
+    <p>
+        Selamat datang di Kamus Istilah Populer Informatika.
+        Temukan berbagai istilah dalam dunia teknologi,
+        komputer, pemrograman, internet, dan perkembangan
+        teknologi modern.
+    </p>
+
+    <div class="search-area">
+        <input type="text"
+        id="searchInput"
+        placeholder="🔍 Cari istilah informatika..."
+        oninput="tampilkan()">
+    </div>
+
+</header>
+
+<!-- KAMUS -->
+<main class="container" id="kamus">
+
+    <h2 class="judul">Kamus Istilah Populer</h2>
+
+    <p class="subjudul">
+        Jelajahi 50 istilah populer dalam dunia informatika.
+    </p>
+
+    <div class="filter" id="filter">
+        <button class="active" onclick="pilihKategori('Semua',this)">
+            Semua
+        </button>
+
+        <button onclick="pilihKategori('Dasar Komputer',this)">
+            Dasar Komputer
+        </button>
+
+        <button onclick="pilihKategori('Pemrograman',this)">
+            Pemrograman
+        </button>
+
+        <button onclick="pilihKategori('Jaringan',this)">
+            Jaringan
+        </button>
+
+        <button onclick="pilihKategori('Teknologi Modern',this)">
+            Teknologi Modern
+        </button>
+
+        <button onclick="pilihKategori('Website',this)">
+            Website
+        </button>
+    </div>
+
+    <div class="grid" id="daftar"></div>
+
+    <div id="kosong">
+        Istilah tidak ditemukan. Coba kata kunci lain!
+    </div>
+
+</main>
+
+<!-- MODAL DETAIL -->
+<div class="modal" id="modal" onclick="tutupModal(event)">
+
+    <div class="modal-content">
+
+        <span class="tutup" onclick="tutupModal()">
+            &times;
+        </span>
+
+        <h2 id="judulModal"></h2>
+
+        <p id="isiModal"></p>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer id="kontak">
+
+    <h2>KELOMPOK 3</h2>
+
+    <p>Media Pembelajaran Informatika</p>
+
+    <p style="margin-top:12px">
+        Belajar Teknologi, Mengenal Masa Depan.
+    </p>
+
+    <p style="margin-top:20px;font-size:13px">
+        © 2026 Kelompok 3. All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+
+// DATA KAMUS 50 ISTILAH
+
+const data = [
+
+["Hardware","Dasar Komputer","Perangkat keras komputer yang dapat dilihat dan disentuh."],
+["Software","Dasar Komputer","Perangkat lunak yang berisi program dan instruksi untuk menjalankan komputer."],
+["Brainware","Dasar Komputer","Manusia yang menggunakan atau mengoperasikan komputer."],
+["CPU","Dasar Komputer","Central Processing Unit, komponen utama yang mengolah instruksi komputer."],
+["RAM","Dasar Komputer","Random Access Memory, memori sementara untuk menyimpan data program yang sedang berjalan."],
+["ROM","Dasar Komputer","Read Only Memory, memori yang menyimpan firmware atau instruksi penting."],
+["Motherboard","Dasar Komputer","Papan utama yang menghubungkan berbagai komponen komputer."],
+["GPU","Dasar Komputer","Graphics Processing Unit, komponen untuk memproses grafis dan komputasi paralel."],
+["SSD","Dasar Komputer","Solid State Drive, media penyimpanan berbasis memori flash."],
+["HDD","Dasar Komputer","Hard Disk Drive, media penyimpanan yang menggunakan piringan magnetik."],
+
+["Operating System","Pemrograman","Sistem operasi yang mengatur sumber daya dan aktivitas komputer."],
+["Program","Pemrograman","Kumpulan instruksi yang dibuat untuk menjalankan tugas tertentu."],
+["Coding","Pemrograman","Kegiatan menulis kode menggunakan bahasa pemrograman."],
+["Programming","Pemrograman","Proses merancang, menulis, menguji, dan memelihara program."],
+["Algorithm","Pemrograman","Urutan langkah logis dan sistematis untuk menyelesaikan masalah."],
+["Debugging","Pemrograman","Proses mencari dan memperbaiki kesalahan dalam program."],
+["Syntax","Pemrograman","Aturan penulisan kode dalam bahasa pemrograman."],
+["Compiler","Pemrograman","Program yang menerjemahkan kode sumber ke bentuk lain yang dapat dijalankan."],
+["Database","Pemrograman","Kumpulan data yang disimpan secara terstruktur."],
+["Source Code","Pemrograman","Kode sumber yang ditulis oleh programmer."],
+
+["Internet","Jaringan","Jaringan global yang menghubungkan berbagai perangkat di seluruh dunia."],
+["Website","Jaringan","Kumpulan halaman web yang saling terhubung dan dapat diakses melalui internet."],
+["Browser","Jaringan","Aplikasi yang digunakan untuk membuka dan menjelajahi halaman web."],
+["Server","Jaringan","Komputer atau sistem yang menyediakan layanan kepada perangkat lain."],
+["Client","Jaringan","Perangkat atau aplikasi yang meminta layanan dari server."],
+["IP Address","Jaringan","Alamat numerik yang digunakan untuk mengidentifikasi perangkat dalam jaringan IP."],
+["Wi-Fi","Jaringan","Teknologi jaringan nirkabel untuk menghubungkan perangkat."],
+["HTTP","Jaringan","Protokol komunikasi untuk pertukaran data di web."],
+["HTTPS","Jaringan","Protokol HTTP yang dilindungi dengan enkripsi TLS."],
+["DNS","Jaringan","Sistem yang menerjemahkan nama domain menjadi alamat IP."],
+
+["Artificial Intelligence (AI)","Teknologi Modern","Teknologi yang memungkinkan komputer melakukan tugas yang membutuhkan kecerdasan."],
+["Machine Learning","Teknologi Modern","Cabang AI yang memungkinkan sistem belajar dari data."],
+["Cloud Computing","Teknologi Modern","Penggunaan sumber daya komputasi melalui internet."],
+["Big Data","Teknologi Modern","Kumpulan data berukuran besar dan kompleks."],
+["Cyber Security","Teknologi Modern","Bidang yang melindungi sistem, jaringan, dan data dari ancaman digital."],
+["Blockchain","Teknologi Modern","Teknologi pencatatan data dalam blok yang saling terhubung."],
+["Internet of Things (IoT)","Teknologi Modern","Konsep perangkat fisik yang terhubung dan bertukar data melalui jaringan."],
+["Virtual Reality (VR)","Teknologi Modern","Teknologi yang menciptakan lingkungan virtual."],
+["Augmented Reality (AR)","Teknologi Modern","Teknologi yang menggabungkan objek digital dengan lingkungan nyata."],
+["Robotics","Teknologi Modern","Bidang teknologi yang mempelajari perancangan dan penggunaan robot."],
+
+["HTML","Website","HyperText Markup Language, bahasa markup untuk membuat struktur halaman web."],
+["CSS","Website","Cascading Style Sheets, bahasa untuk mengatur tampilan halaman web."],
+["JavaScript","Website","Bahasa pemrograman yang membuat halaman web menjadi interaktif."],
+["PHP","Website","Bahasa pemrograman yang banyak digunakan untuk pengembangan web sisi server."],
+["MySQL","Website","Sistem manajemen basis data relasional."],
+["Frontend","Website","Bagian website yang berhubungan langsung dengan tampilan dan interaksi pengguna."],
+["Backend","Website","Bagian website yang mengelola proses dan data di sisi server."],
+["Framework","Website","Kerangka kerja yang membantu pengembangan aplikasi."],
+["Responsive Design","Website","Teknik desain agar website menyesuaikan ukuran layar perangkat."],
+["UI/UX","Website","UI berkaitan dengan antarmuka pengguna, sedangkan UX berkaitan dengan pengalaman pengguna."]
+
+];
+
+let kategoriAktif = "Semua";
+
+// MENAMPILKAN DATA
+
+function tampilkan() {
+
+    const kata = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const daftar = document.getElementById("daftar");
+
+    daftar.innerHTML = "";
+
+    let jumlah = 0;
+
+    data.forEach((item,index) => {
+
+        const nama = item[0].toLowerCase();
+        const deskripsi = item[2].toLowerCase();
+        const kategori = item[1];
+
+        const cocokKategori =
+            kategoriAktif === "Semua" ||
+            kategori === kategoriAktif;
+
+        const cocokKata =
+            nama.includes(kata) ||
+            deskripsi.includes(kata) ||
+            kategori.toLowerCase().includes(kata);
+
+        if(cocokKategori && cocokKata) {
+
+            jumlah++;
+
+            daftar.innerHTML += `
+
+            <div class="card">
+
+                <div class="nomor">
+                    ISTILAH ${String(index+1).padStart(2,'0')}
+                </div>
+
+                <h3>${item[0]}</h3>
+
+                <p>${item[2]}</p>
+
+                <span class="kategori">
+                    ${item[1]}
+                </span>
+
+                <button class="detail"
+                onclick="detail(${index})">
+                    Lihat Detail →
+                </button>
+
+            </div>
+
+            `;
+
+        }
+
+    });
+
+    document.getElementById("kosong").style.display =
+        jumlah === 0 ? "block" : "none";
+
+}
+
+// FILTER KATEGORI
+
+function pilihKategori(kategori,tombol) {
+
+    kategoriAktif = kategori;
+
+    document.querySelectorAll(".filter button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    tombol.classList.add("active");
+
+    tampilkan();
+
+}
+
+// DETAIL ISTILAH
+
+function detail(index) {
+
+    document.getElementById("judulModal").innerText =
+        data[index][0];
+
+    document.getElementById("isiModal").innerText =
+        data[index][2];
+
+    document.getElementById("modal").style.display =
+        "flex";
+
+}
+
+// TUTUP MODAL
+
+function tutupModal(event) {
+
+    if(!event || event.target.id === "modal" ||
+       event.target.className === "tutup") {
+
+        document.getElementById("modal").style.display =
+            "none";
+
+    }
+
+}
+
+// SEARCH NAVBAR
+
+function cariNavbar(event) {
+
+    event.preventDefault();
+
+    const kata = document.getElementById("navSearch").value;
+
+    document.getElementById("searchInput").value = kata;
+
+    kategoriAktif = "Semua";
+
+    document.querySelectorAll(".filter button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    document.querySelector(".filter button")
+        .classList.add("active");
+
+    tampilkan();
+
+    document.getElementById("kamus")
+        .scrollIntoView({behavior:"smooth"});
+
+}
+
+// TAMPIL AWAL
+
+tampilkan();
+
+</script>
+
+</body>
+</html>

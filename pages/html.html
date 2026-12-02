@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemrograman dan logika - Kelompok 3</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fb;
+    color: #334155;
+}
+
+/* NAVBAR */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    background: #212529;
+    z-index: 1000;
+    border-bottom: none;
+}
+
+.navbar-brand {
+    color: white;
+    font-size: 20px;
+    margin-right: 25px;
+    white-space: nowrap;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-menu a {
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .3s;
+}
+
+.navbar-menu a:hover {
+    color: white;
+}
+
+.search-box {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.search-box input {
+    width: 208px;
+    height: 39px;
+    padding: 8px 13px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box button {
+    height: 39px;
+    padding: 0 15px;
+    background: #0d6efd;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #0b5ed7;
+}
+
+@media(max-width:600px) {
+    .navbar {
+        height: auto;
+        min-height: 55px;
+        flex-wrap: wrap;
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .navbar-menu {
+        gap: 12px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        flex: 1;
+        width: 100%;
+    }
+}
+/* HEADER */
+.header {
+    margin: 12px;
+    height: 170px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.10);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.header h1 {
+    color: #ff9800;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #555;
+    font-size: 15px;
+}
+
+/* INTRO */
+.intro {
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.intro h2 {
+    color: #173b75;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    line-height: 1.9;
+    color: #64748b;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 20px 70px;
+}
+
+.judul {
+    text-align: center;
+    color: #173b75;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(37,99,235,.12);
+    border-color: #93c5fd;
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #1d4ed8;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 75px;
+}
+
+.card button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 18px;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #1d4ed8;
+}
+
+/* DETAIL */
+.detail-section {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    border-left: 5px solid #2563eb;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    scroll-margin-top: 85px;
+}
+
+.detail-section h2 {
+    color: #1d4ed8;
+    margin-bottom: 17px;
+}
+
+.detail-section p {
+    line-height: 1.9;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.detail-section ul {
+    padding-left: 25px;
+    line-height: 2;
+    color: #475569;
+}
+
+.label {
+    display: inline-block;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+/* CONTOH KODE */
+.contoh {
+    background: #eff6ff;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+    color: #1e40af;
+    line-height: 1.8;
+}
+
+pre {
+    background: #172554;
+    color: #dbeafe;
+    padding: 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* QUIZ */
+.quiz {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+
+.quiz h3 {
+    color: #1d4ed8;
+    margin-bottom: 20px;
+}
+
+.quiz button {
+    width: 100%;
+    display: block;
+    padding: 13px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    margin: 10px 0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.quiz button:hover {
+    background: #dbeafe;
+}
+
+#hasil {
+    margin-top: 18px;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.next {
+    background: #2563eb !important;
+    color: white !important;
+    text-align: center !important;
+}
+
+/* FOOTER */
+footer {
+    background: #173b75;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 40px;
+}
+
+footer h2 {
+    margin-bottom: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px) {
+    .navbar {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .header p {
+        font-size: 12px;
+    }
+
+    .detail-section {
+        padding: 22px;
+    }
+
+    .judul {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="navbar-brand">Kelompok 3</div>
+
+    <div class="navbar-menu">
+        <a href="../pages/beranda.html">Beranda</a>
+        <a href="../pages/about.html">Kamus</a>
+        <a href="../pages/kontak.html">Daftar pustaka</a>
+    </div>
+
+    <form class="search-box" onsubmit="cariMateri(event)">
+        <input type="search" id="searchInput"
+               placeholder="Search">
+        <button type="submit">Search</button>
+    </form>
+</nav>
+
+<!-- HEADER -->
+<header class="header" id="beranda">
+    <h1>Pemrograman dan logika</h1>
+    <p>
+        Variabel, Fungsi, Algoritma, Dan Struktur Data Dasar
+    </p>
+</header>
+
+<!-- INTRO -->
+<section class="intro">
+    <h2>Mengenal Dasar Pemrograman</h2>
+
+    <p>
+        Dasar pemrograman merupakan pengetahuan awal
+        yang perlu dipahami dalam dunia informatika.
+        Pemrograman adalah proses memberikan instruksi
+        kepada komputer untuk menjalankan tugas tertentu.
+        Di dalamnya terdapat konsep variabel, fungsi,
+        algoritma, dan struktur data yang menjadi dasar
+        dalam pembuatan sebuah program.
+    </p>
+</section>
+
+<!-- KARTU MATERI -->
+<section class="container" id="materi">
+
+    <h2 class="judul">Materi Pembelajaran</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">📦</div>
+            <h3>Variabel</h3>
+            <p>
+                Mengenal tempat penyimpanan data yang
+                digunakan dalam sebuah program.
+            </p>
+            <button onclick="bukaMateri('variabel')">
+                Pelajari →
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚙️</div>
+            <h3>Fungsi</h3>
+            <p>
+                Memahami kumpulan instruksi yang dibuat
+                untuk menjalankan tugas tertentu.
+            </p>
+            <button onclick="bukaMateri('fungsi')">
+                Pelajari →
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🧩</div>
+            <h3>Algoritma</h3>
+            <p>
+                Mempelajari urutan langkah logis dan
+                sistematis untuk menyelesaikan masalah.
+            </p>
+            <button onclick="bukaMateri('algoritma')">
+                Pelajari →
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="icon">🗂️</div>
+            <h3>Struktur Data</h3>
+            <p>
+                Mengenal cara mengatur dan menyimpan
+                data agar mudah digunakan.
+            </p>
+            <button onclick="bukaMateri('struktur')">
+                Pelajari →
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- PENJELASAN MATERI -->
+<section class="container">
+
+    <h2 class="judul">Penjelasan Materi</h2>
+
+    <!-- VARIABEL -->
+    <div class="detail-section" id="variabel">
+
+        <span class="label">MATERI 01</span>
+
+        <h2>1. Variabel</h2>
+
+        <p>
+            Variabel adalah tempat atau wadah untuk
+            menyimpan suatu nilai atau data di dalam
+            program. Data yang disimpan dapat berupa
+            angka, teks, maupun nilai benar atau salah.
+        </p>
+
+        <p><b>Jenis data dalam variabel:</b></p>
+
+        <ul>
+            <li><b>Integer:</b> Menyimpan bilangan bulat.</li>
+            <li><b>Float:</b> Menyimpan bilangan desimal.</li>
+            <li><b>String:</b> Menyimpan teks atau karakter.</li>
+            <li><b>Boolean:</b> Menyimpan nilai True atau False.</li>
+        </ul>
+
+        <div class="contoh">
+            <b>Contoh variabel menggunakan Python:</b>
+
+            <pre>
+nama = "Andi"
+umur = 17
+tinggi = 165.5
+aktif = True
+
+print(nama)
+print(umur)
+            </pre>
+
+            Variabel nama menyimpan teks "Andi",
+            sedangkan umur menyimpan angka 17.
+        </div>
+    </div>
+
+    <!-- FUNGSI -->
+    <div class="detail-section" id="fungsi">
+
+        <span class="label">MATERI 02</span>
+
+        <h2>2. Fungsi (Function)</h2>
+
+        <p>
+            Fungsi adalah sekumpulan instruksi atau
+            kode program yang dibuat untuk melakukan
+            tugas tertentu. Fungsi dapat dipanggil
+            kembali ketika dibutuhkan.
+        </p>
+
+        <p><b>Manfaat fungsi:</b></p>
+
+        <ul>
+            <li>Mengurangi pengulangan kode.</li>
+            <li>Membuat program lebih terstruktur.</li>
+            <li>Mempermudah proses pemeliharaan program.</li>
+            <li>Membagi program menjadi bagian kecil.</li>
+        </ul>
+
+        <div class="contoh">
+            <b>Contoh fungsi menggunakan Python:</b>
+
+            <pre>
+def sapa():
+    print("Halo, Selamat Belajar!")
+
+sapa()
+            </pre>
+
+            Fungsi sapa() akan menampilkan
+            tulisan Halo, Selamat Belajar!
+        </div>
+    </div>
+
+    <!-- ALGORITMA -->
+    <div class="detail-section" id="algoritma">
+
+        <span class="label">MATERI 03</span>
+
+        <h2>3. Algoritma</h2>
+
+        <p>
+            Algoritma adalah urutan langkah-langkah
+            yang logis, terstruktur, dan sistematis
+            untuk menyelesaikan suatu masalah.
+        </p>
+
+        <p><b>Ciri-ciri algoritma:</b></p>
+
+        <ul>
+            <li>Memiliki langkah yang jelas.</li>
+            <li>Memiliki awal dan akhir.</li>
+            <li>Langkah-langkah tersusun secara logis.</li>
+            <li>Menghasilkan solusi dari suatu masalah.</li>
+        </ul>
+
+        <div class="contoh">
+            <b>Contoh algoritma menghitung luas persegi:</b>
+
+            <pre>
+1. Mulai
+2. Masukkan nilai sisi
+3. Hitung luas = sisi × sisi
+4. Tampilkan hasil luas
+5. Selesai
+            </pre>
+
+            <b>Contoh kode Python:</b>
+
+            <pre>
+sisi = 5
+luas = sisi * sisi
+
+print("Luas persegi:", luas)
+            </pre>
+        </div>
+    </div>
+
+    <!-- STRUKTUR DATA -->
+    <div class="detail-section" id="struktur">
+
+        <span class="label">MATERI 04</span>
+
+        <h2>4. Struktur Data Dasar</h2>
+
+        <p>
+            Struktur data adalah cara mengatur,
+            menyimpan, dan mengelola data agar dapat
+            digunakan secara efektif dalam program.
+        </p>
+
+        <p><b>Jenis struktur data dasar:</b></p>
+
+        <ul>
+            <li><b>Array:</b> Menyimpan kumpulan data dalam urutan tertentu.</li>
+            <li><b>List:</b> Menyimpan beberapa nilai dalam satu variabel.</li>
+            <li><b>Stack:</b> Menggunakan prinsip Last In First Out (LIFO).</li>
+            <li><b>Queue:</b> Menggunakan prinsip First In First Out (FIFO).</li>
+            <li><b>Dictionary:</b> Menyimpan data dalam pasangan key dan value.</li>
+        </ul>
+
+        <div class="contoh">
+            <b>Contoh List menggunakan Python:</b>
+
+            <pre>
+buah = ["Apel", "Jeruk", "Mangga"]
+
+print(buah[0])
+print(buah[1])
+            </pre>
+
+            Program tersebut menyimpan tiga nama buah
+            dalam satu variabel bernama buah.
+        </div>
+    </div>
+
+</section>
+
+<!-- KUIS -->
+<section class="container" id="quiz">
+
+    <h2 class="judul">Kuis Pengetahuan</h2>
+
+    <div class="quiz">
+
+        <h3 id="pertanyaan"></h3>
+
+        <div id="pilihan"></div>
+
+        <p id="hasil"></p>
+
+        <p id="nomor"
+        style="margin-top:15px;color:#94a3b8">
+        </p>
+
+        <button class="next" onclick="berikutnya()">
+            Pertanyaan Berikutnya →
+        </button>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="kontak">
+
+    <h2>KELOMPOK 3</h2>
+
+    <p>Media Pembelajaran Informatika</p>
+
+    <p style="margin-top:12px">
+        Belajar Pemrograman, Membangun Masa Depan.
+    </p>
+
+    <p style="margin-top:18px;font-size:13px">
+        © 2026 Kelompok 3
+    </p>
+
+</footer>
+
+<script>
+
+// NAVIGASI MATERI
+function bukaMateri(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// DATA KUIS
+const soal = [
+{
+    t: "Apa yang dimaksud dengan variabel?",
+    p: [
+        "Tempat menyimpan data",
+        "Perangkat keras komputer",
+        "Jaringan internet",
+        "Aplikasi komputer"
+    ],
+    j: 0
+},
+{
+    t: "Apa fungsi utama function dalam pemrograman?",
+    p: [
+        "Menghapus program",
+        "Menjalankan tugas tertentu",
+        "Mematikan komputer",
+        "Mengubah perangkat keras"
+    ],
+    j: 1
+},
+{
+    t: "Apa yang dimaksud dengan algoritma?",
+    p: [
+        "Bahasa komputer",
+        "Jenis perangkat keras",
+        "Urutan langkah untuk menyelesaikan masalah",
+        "Tempat menyimpan file"
+    ],
+    j: 2
+},
+{
+    t: "Apa kepanjangan dari LIFO?",
+    p: [
+        "Last In First Out",
+        "Last Input First Output",
+        "List In First Order",
+        "Load Input File Output"
+    ],
+    j: 0
+},
+{
+    t: "Struktur data yang menggunakan prinsip FIFO adalah?",
+    p: [
+        "Stack",
+        "Queue",
+        "Tree",
+        "Dictionary"
+    ],
+    j: 1
+}
+];
+
+let index = 0;
+let skor = 0;
+let dijawab = false;
+
+function tampilkanSoal() {
+
+    dijawab = false;
+
+    document.getElementById("hasil").innerText = "";
+
+    document.getElementById("pertanyaan").innerText =
+        soal[index].t;
+
+    document.getElementById("nomor").innerText =
+        "Soal " + (index+1) + " dari " + soal.length;
+
+    let html = "";
+
+    soal[index].p.forEach((pilihan,i) => {
+        html += `
+            <button onclick="jawab(${i})">
+                ${pilihan}
+            </button>
+        `;
+    });
+
+    document.getElementById("pilihan").innerHTML = html;
+}
+
+function jawab(pilihan) {
+
+    if(dijawab) return;
+
+    dijawab = true;
+
+    if(pilihan === soal[index].j) {
+
+        skor++;
+
+        document.getElementById("hasil").innerText =
+            "✓ Jawaban Benar!";
+
+    } else {
+
+        document.getElementById("hasil").innerText =
+            "✗ Kurang tepat. Jawaban: " +
+            soal[index].p[soal[index].j];
+
+    }
+}
+
+function berikutnya() {
+
+    if(!dijawab) {
+        document.getElementById("hasil").innerText =
+            "Pilih jawaban terlebih dahulu!";
+        return;
+    }
+
+    index++;
+
+    if(index < soal.length) {
+
+        tampilkanSoal();
+
+    } else {
+
+        document.getElementById("pertanyaan").innerText =
+            "KUIS SELESAI! 🎉";
+
+        document.getElementById("pilihan").innerHTML = "";
+
+        document.getElementById("hasil").innerText =
+            "Nilai kamu: " + skor + " dari " + soal.length;
+
+        document.getElementById("nomor").innerText =
+            "Terima kasih telah belajar!";
+
+        document.querySelector(".next").innerText =
+            "Ulangi Kuis";
+
+        document.querySelector(".next").onclick = ulangi;
+    }
+}
+
+function ulangi() {
+
+    index = 0;
+    skor = 0;
+
+    document.querySelector(".next").innerText =
+        "Pertanyaan Berikutnya →";
+
+    document.querySelector(".next").onclick = berikutnya;
+
+    tampilkanSoal();
+}
+
+tampilkanSoal();
+
+</script>
+
+</body>
+</html>
